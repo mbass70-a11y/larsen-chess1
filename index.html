@@ -500,12 +500,21 @@ h1 {
 </div>
 
 <script>
-// ── PIECE IMAGES (Lichess cburnett set) ─────────────────────────
-const BASE = 'https://lichess1.org/assets/piece/cburnett/';
-const IMG = {};
-for (const c of ['w','b'])
-  for (const p of ['K','Q','R','B','N','P'])
-    IMG[c==='w'?p:p.toLowerCase()] = `${BASE}${c}${p}.svg`;
+// ── PIECE IMAGES (cburnett set, embedded for offline use) ───────
+const IMG = {
+  K: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NSA0NSI+PGcgaWQ9IndoaXRlLWtpbmciIGNsYXNzPSJ3aGl0ZSBraW5nIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIyLjUgMTEuNjNWNk0yMCA4aDUiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjZmZmIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiLz48L2c+PC9zdmc+',
+  Q: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NSA0NSI+PGcgaWQ9IndoaXRlLXF1ZWVuIiBjbGFzcz0id2hpdGUgcXVlZW4iIGZpbGw9IiNmZmYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNOCAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTI0LjUgNy41YTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHpNNDEgMTJhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek0xNiA4LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek0zMyA5YTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHoiLz48cGF0aCBkPSJNOSAyNmM4LjUtMS41IDIxLTEuNSAyNyAwbDItMTItNyAxMVYxMWwtNS41IDEzLjUtMy0xNS0zIDE1LTUuNS0xNFYyNUw3IDE0bDIgMTJ6TTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=',
+  R: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NSA0NSI+PGcgaWQ9IndoaXRlLXJvb2siIGNsYXNzPSJ3aGl0ZSByb29rIiBmaWxsPSIjZmZmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTkgMzloMjd2LTNIOXYzek0xMiAzNnYtNGgyMXY0SDEyek0xMSAxNFY5aDR2Mmg1VjloNXYyaDVWOWg0djUiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTM0IDE0bC0zIDNIMTRsLTMtMyIvPjxwYXRoIGQ9Ik0zMSAxN3YxMi41SDE0VjE3IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0zMSAyOS41bDEuNSAyLjVoLTIwbDEuNS0yLjUiLz48cGF0aCBkPSJNMTEgMTRoMjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+',
+  B: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NSA0NSI+PGcgaWQ9IndoaXRlLWJpc2hvcCIgY2xhc3M9IndoaXRlIGJpc2hvcCIgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yek0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyek0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg==',
+  N: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NSA0NSI+PGcgaWQ9IndoaXRlLWtuaWdodCIgY2xhc3M9IndoaXRlIGtuaWdodCIgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0gMjIsMTAgQyAzMi41LDExIDM4LjUsMTggMzgsMzkgTCAxNSwzOSBDIDE1LDMwIDI1LDMyLjUgMjMsMTgiIHN0eWxlPSJmaWxsOiNmZmZmZmY7IHN0cm9rZTojMDAwMDAwOyIvPjxwYXRoIGQ9Ik0gMjQsMTggQyAyNC4zOCwyMC45MSAxOC40NSwyNS4zNyAxNiwyNyBDIDEzLDI5IDEzLjE4LDMxLjM0IDExLDMxIEMgOS45NTgsMzAuMDYgMTIuNDEsMjcuOTYgMTEsMjggQyAxMCwyOCAxMS4xOSwyOS4yMyAxMCwzMCBDIDksMzAgNS45OTcsMzEgNiwyNiBDIDYsMjQgMTIsMTQgMTIsMTQgQyAxMiwxNCAxMy44OSwxMi4xIDE0LDEwLjUgQyAxMy4yNyw5LjUwNiAxMy41LDguNSAxMy41LDcuNSBDIDE0LjUsNi41IDE2LjUsMTAgMTYuNSwxMCBMIDE4LjUsMTAgQyAxOC41LDEwIDE5LjI4LDguMDA4IDIxLDcgQyAyMiw3IDIyLDEwIDIyLDEwIiBzdHlsZT0iZmlsbDojZmZmZmZmOyBzdHJva2U6IzAwMDAwMDsiLz48cGF0aCBkPSJNIDkuNSAyNS41IEEgMC41IDAuNSAwIDEgMSA4LjUsMjUuNSBBIDAuNSAwLjUgMCAxIDEgOS41IDI1LjUgeiIgc3R5bGU9ImZpbGw6IzAwMDAwMDsgc3Ryb2tlOiMwMDAwMDA7Ii8+PHBhdGggZD0iTSAxNSAxNS41IEEgMC41IDEuNSAwIDEgMSAxNCwxNS41IEEgMC41IDEuNSAwIDEgMSAxNSAxNS41IHoiIHRyYW5zZm9ybT0ibWF0cml4KDAuODY2LDAuNSwtMC41LDAuODY2LDkuNjkzLC01LjE3MykiIHN0eWxlPSJmaWxsOiMwMDAwMDA7IHN0cm9rZTojMDAwMDAwOyIvPjwvZz48L3N2Zz4=',
+  P: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NSA0NSI+PGcgaWQ9IndoaXRlLXBhd24iIGNsYXNzPSJ3aGl0ZSBwYXduIj48cGF0aCBkPSJNMjIuNSA5Yy0yLjIxIDAtNCAxLjc5LTQgNCAwIC44OS4yOSAxLjcxLjc4IDIuMzhDMTcuMzMgMTYuNSAxNiAxOC41OSAxNiAyMWMwIDIuMDMuOTQgMy44NCAyLjQxIDUuMDMtMyAxLjA2LTcuNDEgNS41NS03LjQxIDEzLjQ3aDIzYzAtNy45Mi00LjQxLTEyLjQxLTcuNDEtMTMuNDcgMS40Ny0xLjE5IDIuNDEtMyAyLjQxLTUuMDMgMC0yLjQxLTEuMzMtNC41LTMuMjgtNS42Mi40OS0uNjcuNzgtMS40OS43OC0yLjM4IDAtMi4yMS0xLjc5LTQtNC00eiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjwvc3ZnPg==',
+  k: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NSA0NSI+PGcgaWQ9ImJsYWNrLWtpbmciIGNsYXNzPSJibGFjayBraW5nIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIyLjUgMTEuNjNWNiIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0yMi41IDI1czQuNS03LjUgMy0xMC41YzAgMC0xLTIuNS0zLTIuNXMtMyAyLjUtMyAyLjVjLTEuNSAzIDMgMTAuNSAzIDEwLjUiIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTExLjUgMzdjNS41IDMuNSAxNS41IDMuNSAyMSAwdi03czktNC41IDYtMTAuNWMtNC02LjUtMTMuNS0zLjUtMTYgNFYyN3YtMy41Yy0zLjUtNy41LTEzLTEwLjUtMTYtNC0zIDYgNSAxMCA1IDEwVjM3eiIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yMCA4aDUiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMzIgMjkuNXM4LjUtNCA2LjAzLTkuNjVDMzQuMTUgMTQgMjUgMTggMjIuNSAyNC41bC4wMSAyLjEtLjAxLTIuMUMyMCAxOCA5LjkwNiAxNCA2Ljk5NyAxOS44NWMtMi40OTcgNS42NSA0Ljg1MyA5IDQuODUzIDlNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2ZmZiIvPjwvZz48L3N2Zz4=',
+  q: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NSA0NSI+PGcgaWQ9ImJsYWNrLXF1ZWVuIiBjbGFzcz0iYmxhY2sgcXVlZW4iIGZpbGw9IiMwMDAiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZyBmaWxsPSIjMDAwIiBzdHJva2U9Im5vbmUiPjxjaXJjbGUgY3g9IjYiIGN5PSIxMiIgcj0iMi43NSIvPjxjaXJjbGUgY3g9IjE0IiBjeT0iOSIgcj0iMi43NSIvPjxjaXJjbGUgY3g9IjIyLjUiIGN5PSI4IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMzEiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMzkiIGN5PSIxMiIgcj0iMi43NSIvPjwvZz48cGF0aCBkPSJNOSAyNmM4LjUtMS41IDIxLTEuNSAyNyAwbDIuNS0xMi41TDMxIDI1bC0uMy0xNC4xLTUuMiAxMy42LTMtMTQuNS0zIDE0LjUtNS4yLTEzLjZMMTQgMjUgNi41IDEzLjUgOSAyNnpNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgME0xMi41IDMxLjVoMjBNMTEuNSAzNC41YTM1IDM1IDEgMCAwIDIyIDBNMTAuNSAzNy41YTM1IDM1IDEgMCAwIDI0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIvPjwvZz48L3N2Zz4=',
+  r: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NSA0NSI+PGcgaWQ9ImJsYWNrLXJvb2siIGNsYXNzPSJibGFjayByb29rIiBmaWxsPSIjMDAwIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTkgMzloMjd2LTNIOXYzek0xMi41IDMybDEuNS0yLjVoMTdsMS41IDIuNWgtMjB6TTEyIDM2di00aDIxdjRIMTJ6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xNCAyOS41di0xM2gxN3YxM0gxNHoiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTE0IDE2LjVMMTEgMTRoMjNsLTMgMi41SDE0ek0xMSAxNFY5aDR2Mmg1VjloNXYyaDVWOWg0djVIMTF6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMiAzNS41aDIxTTEzIDMxLjVoMTlNMTQgMjkuNWgxN00xNCAxNi41aDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=',
+  b: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NSA0NSI+PGcgaWQ9ImJsYWNrLWJpc2hvcCIgY2xhc3M9ImJsYWNrIGJpc2hvcCIgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM2YzMuMzktLjk3IDEwLjExLjQzIDEzLjUtMiAzLjM5IDIuNDMgMTAuMTEgMS4wMyAxMy41IDIgMCAwIDEuNjUuNTQgMyAyLS42OC45Ny0xLjY1Ljk5LTMgLjUtMy4zOS0uOTctMTAuMTEuNDYtMTMuNS0xLTMuMzkgMS40Ni0xMC4xMS4wMy0xMy41IDEtMS4zNTQuNDktMi4zMjMuNDctMy0uNSAxLjM1NC0xLjk0IDMtMiAzLTJ6bTYtNGMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyek0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIgZmlsbD0iIzAwMCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+',
+  n: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NSA0NSI+PGcgaWQ9ImJsYWNrLWtuaWdodCIgY2xhc3M9ImJsYWNrIGtuaWdodCIgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0gMjIsMTAgQyAzMi41LDExIDM4LjUsMTggMzgsMzkgTCAxNSwzOSBDIDE1LDMwIDI1LDMyLjUgMjMsMTgiIHN0eWxlPSJmaWxsOiMwMDAwMDA7IHN0cm9rZTojMDAwMDAwOyIvPjxwYXRoIGQ9Ik0gMjQsMTggQyAyNC4zOCwyMC45MSAxOC40NSwyNS4zNyAxNiwyNyBDIDEzLDI5IDEzLjE4LDMxLjM0IDExLDMxIEMgOS45NTgsMzAuMDYgMTIuNDEsMjcuOTYgMTEsMjggQyAxMCwyOCAxMS4xOSwyOS4yMyAxMCwzMCBDIDksMzAgNS45OTcsMzEgNiwyNiBDIDYsMjQgMTIsMTQgMTIsMTQgQyAxMiwxNCAxMy44OSwxMi4xIDE0LDEwLjUgQyAxMy4yNyw5LjUwNiAxMy41LDguNSAxMy41LDcuNSBDIDE0LjUsNi41IDE2LjUsMTAgMTYuNSwxMCBMIDE4LjUsMTAgQyAxOC41LDEwIDE5LjI4LDguMDA4IDIxLDcgQyAyMiw3IDIyLDEwIDIyLDEwIiBzdHlsZT0iZmlsbDojMDAwMDAwOyBzdHJva2U6IzAwMDAwMDsiLz48cGF0aCBkPSJNIDkuNSAyNS41IEEgMC41IDAuNSAwIDEgMSA4LjUsMjUuNSBBIDAuNSAwLjUgMCAxIDEgOS41IDI1LjUgeiIgc3R5bGU9ImZpbGw6I2VjZWNlYzsgc3Ryb2tlOiNlY2VjZWM7Ii8+PHBhdGggZD0iTSAxNSAxNS41IEEgMC41IDEuNSAwIDEgMSAxNCwxNS41IEEgMC41IDEuNSAwIDEgMSAxNSAxNS41IHoiIHRyYW5zZm9ybT0ibWF0cml4KDAuODY2LDAuNSwtMC41LDAuODY2LDkuNjkzLC01LjE3MykiIHN0eWxlPSJmaWxsOiNlY2VjZWM7IHN0cm9rZTojZWNlY2VjOyIvPjxwYXRoIGQ9Ik0gMjQuNTUsMTAuNCBMIDI0LjEsMTEuODUgTCAyNC42LDEyIEMgMjcuNzUsMTMgMzAuMjUsMTQuNDkgMzIuNSwxOC43NSBDIDM0Ljc1LDIzLjAxIDM1Ljc1LDI5LjA2IDM1LjI1LDM5IEwgMzUuMiwzOS41IEwgMzcuNDUsMzkuNSBMIDM3LjUsMzkgQyAzOCwyOC45NCAzNi42MiwyMi4xNSAzNC4yNSwxNy42NiBDIDMxLjg4LDEzLjE3IDI4LjQ2LDExLjAyIDI1LjA2LDEwLjUgTCAyNC41NSwxMC40IHogIiBzdHlsZT0iZmlsbDojZWNlY2VjOyBzdHJva2U6bm9uZTsiLz48L2c+PC9zdmc+',
+  p: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NSA0NSI+PGcgaWQ9ImJsYWNrLXBhd24iIGNsYXNzPSJibGFjayBwYXduIj48cGF0aCBkPSJNMjIuNSA5Yy0yLjIxIDAtNCAxLjc5LTQgNCAwIC44OS4yOSAxLjcxLjc4IDIuMzhDMTcuMzMgMTYuNSAxNiAxOC41OSAxNiAyMWMwIDIuMDMuOTQgMy44NCAyLjQxIDUuMDMtMyAxLjA2LTcuNDEgNS41NS03LjQxIDEzLjQ3aDIzYzAtNy45Mi00LjQxLTEyLjQxLTcuNDEtMTMuNDcgMS40Ny0xLjE5IDIuNDEtMyAyLjQxLTUuMDMgMC0yLjQxLTEuMzMtNC41LTMuMjgtNS42Mi40OS0uNjcuNzgtMS40OS43OC0yLjM4IDAtMi4yMS0xLjc5LTQtNC00eiIgZmlsbD0iIzAwMCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjwvc3ZnPg==',
+};
 
 // ── PUZZLE DATA (read from the book PDF glyph by glyph) ───────────────────────
 const PUZZLES = [
@@ -513,700 +522,700 @@ const PUZZLES = [
     n: 1,
     fen: 'r4k2/p3nppp/3q4/2Np1b2/1r1P3P/5QP1/P4PB1/2R1R1K1 w - - 0 1',
     game: 'Larsen–Donner, Zürich 1959',
-    sol: '29.Rxe7! removes the knight that defends d6, winning decisive material. Theme: removal of the defender.',
+    sol: '29.Rxe7! wins decisive material by removing a defender: the knight on e7 guarded both the pawn on d5 and the bishop on f5. After 29...Kxe7 30.Qxf5 or 29...Qxe7 30.Qxf5 White has two pieces for the rook.',
     key: 'e1e7'
   },
   {
     n: 2,
     fen: '4r2k/p5pp/8/3Q1b1q/2B2P1P/P1P2n2/5PK1/R6R b - - 0 1',
     game: 'Barda–Keller, Moscow 1956',
-    sol: '27…Qg4+ 28.Kf1 Qh3+ 29.Rxh3 Bxh3 — queen sacrifice leading to forced mate. A pattern worth remembering.',
+    sol: '27...Qg4+ 28.Kf1 Qh3+! 29.Rxh3 Bxh3 mate. A mating pattern worth remembering.',
     key: 'h5g4'
   },
   {
     n: 3,
     fen: 'n1k1n2r/Qb1r2q1/1p1p1p2/1PpPpPp1/2P1P1P1/6R1/3B1KB1/R1N5 w - - 0 1',
     game: 'Chernikov–Sharbakov',
-    sol: '1.Qxa8+! Bxa8 2.Rxa8+ Kb7 3.Rga3 and mate with R3a7. Classic queen sacrifice to open the a-file.',
+    sol: '1.Qxa8+! Bxa8 2.Rxa8+ Kb7 3.Rga3 and the second rook mates on a7. A well-known mating pattern.',
     key: 'a7a8'
   },
   {
     n: 4,
     fen: '5nk1/p2p2bp/1p1qp3/3N4/2P3QP/1P2B1P1/P7/5K2 w - - 0 1',
     game: 'Duckstein–Johansson, Moscow 1956',
-    sol: '27.Nf6+! Kf7 28.Qxg7+! — a knight fork followed by a queen sacrifice, winning decisive material.',
+    sol: '27.Nf6+ Kf7 28.Qxg7+! and after 28...Kxg7 29.Ne8+ the knight forks king and queen.',
     key: 'd5f6'
   },
   {
     n: 5,
     fen: '2rq1kr1/bp3p2/p2pb3/5N1p/1P1pB2P/P5P1/2P1QP2/3R1RK1 b - - 0 1',
     game: 'Donner–Keres, Zürich 1959',
-    sol: '24…Bxf5! White resigned: 25.Bxf5 Rxg3+! 26.fxg3 d3+! — a nasty discovered check winning the queen.',
+    sol: '24...Bxf5! White resigned because of 25.Bxf5 Rxg3+! 26.fxg3 d3+: a discovered check from the bishop on a7, with the pawn attacking the queen on e2.',
     key: 'e6f5'
   },
   {
     n: 6,
     fen: '3q3k/1pp3pp/5p2/1P6/4PQ2/3B2P1/1r3b1P/R6K w - - 0 1',
     game: 'Larsen–Botvinnik, Leyden 1970',
-    sol: '37.Qxc7! exploits the mate threat on the 8th rank. After 37...Qg8 the cleanest win was 38.Bc4! Rc2 39.Qxb7 followed by Ra8.',
+    sol: '37.Qxc7! exploits the back rank: 37...Qxc7 38.Ra8+ Qd8 39.Rxd8 mate. After 37...Qg8 the quickest win was 38.Bc4! Rc2 39.Qxb7 followed by Ra8.',
     key: 'f4c7'
   },
   {
     n: 7,
     fen: 'r4rk1/1bqn1pbp/pp4pB/4p1Nn/P3P2Q/2NB4/1PP3PP/R4RK1 w - - 0 1',
     game: 'Kupper–Ólafsson, Zürich 1959',
-    sol: '16.Bxg7! Kxg7 17.Rxf7+! — a knight family check follows. The rook sacrifice forces the king into a knight fork on e6.',
+    sol: '16.Bxg7 Kxg7 17.Rxf7+! removes the pawn that covered e6: 17...Rxf7 18.Ne6+ forks king and queen. The game ended 17...Kg8 18.Rg7+ Kh8 19.Rxh7+ Kg8 20.Rg7+ and Black resigned.',
     key: 'h6g7'
   },
   {
     n: 8,
     fen: 'kr4r1/pp1P4/4p1q1/P1Np3p/2pP1p2/2P5/2P2RnP/RQ5K w - - 0 1',
     game: 'Planinc–Timman, Wijk aan Zee 1974',
-    sol: '36.d8=Q! The two black rooks were overloaded — one covering b7, the other g2. The promotion decides.',
+    sol: '36.d8=Q! Rgxd8 37.Rxg2 and White won easily. Both black rooks controlled d8, but they were overloaded: one had to cover b7, the other g2.',
     key: 'd7d8'
   },
   {
     n: 9,
     fen: 'r1b1k2r/1pq2ppp/p1n1p3/2b5/P1B1P1n1/2N2N1P/1P2QPP1/R1B2RK1 b - - 0 1',
     game: 'Bergqvist–Book, Stockholm 1945',
-    sol: '12...Nd4! — a double attack on the white queen (e2) and knight (f3), winning material.',
+    sol: '12...Nd4! attacks the queen on e2 and the knight on f3, and wins the queen for two knights. If White plays 13.Nxd4, then 13...Qh2 mate, because the knight has been deflected from the defence of h2.',
     key: 'c6d4'
   },
   {
     n: 10,
     fen: '6kr/1q2r1p1/1p2N1Q1/4np2/1P1p4/6R1/7P/2R3K1 w - - 0 1',
     game: 'Giertz–Kremser',
-    sol: '1.Rc8+! Qxc8 2.Qxg7+! and Rxg7 mate. The black queen is deflected from defending g7.',
+    sol: '1.Rc8+! Qxc8 2.Qxg7+ Rxg7 3.Rxg7 mate. The black queen is deflected from the seventh rank. (The book misprints the first move as Re8+.)',
     key: 'c1c8'
   },
   {
     n: 11,
     fen: '1r4k1/5p1p/5BpQ/8/4qN2/6P1/5P1P/3b2K1 b - - 0 1',
     game: 'Old German game',
-    sol: '1...Qh1+! 2.Kxh1 Bf3+ and Rb1 mate. The queen sacrifice wins the tempo to bring the rook to b1.',
+    sol: '1...Qh1+! 2.Kxh1 Bf3+ 3.Kg1 Rb1 mate. White was threatening mate on g7, so Black needed a tempo: the queen sacrifice lets the bishop leave d1 with check and opens the back rank for the rook.',
     key: 'e4h1'
   },
   {
     n: 12,
     fen: '4r1k1/pp3pp1/2p4p/6q1/B2Pb3/4P3/PP3QPP/4R1K1 b - - 0 1',
     game: 'Pillsbury–Tarrasch',
-    sol: '1...Bxg2! 2.Qxg2 Qa5 — deflecting the white queen, then forking two undefended pieces.',
+    sol: '1...Bxg2! 2.Qxg2 Qa5 wins a pawn. The white queen is deflected, and then the black queen attacks two undefended pieces, on a4 and e1.',
     key: 'e4g2'
   },
   {
     n: 13,
     fen: '2rk2nr/2pbbppp/p7/1p1NP3/1np2B2/4PN2/PP3PPP/2KR1B1R w - - 0 1',
     game: 'Pillsbury–Mieses, Monte Carlo 1903',
-    sol: '13.Nxb4! Bxb4 14.e6! fxe6 15.Ne5 — the pawn clears the way for the knight, creating a decisive double threat on d7 and f7.',
+    sol: '13.Nxb4 Bxb4 14.e6! fxe6 15.Ne5 with a strong double threat on d7 and f7. The pawn sacrificed itself to clear e5 for the knight.',
     key: 'd5b4'
   },
   {
     n: 14,
     fen: 'r2q1rk1/1p3pbp/p2p2p1/nPpPp2n/4P3/3Q2P1/PPNB1PBP/R4RK1 w - - 0 1',
     game: 'Portisch–Tal, Moscow 1967',
-    sol: '16.b6! Qxb6 17.Qc3 Qb5 18.Qxa5 — the advance prevents the a-file opening and sets up the knight trap.',
+    sol: '16.b6! Qxb6 17.Qc3 Qb5 18.Qxa5 wins the knight. First White prevented the opening of the a-file, then he trapped the knight.',
     key: 'b5b6'
   },
   {
     n: 15,
     fen: '6k1/5r1p/p2N4/nppP2q1/2P5/1P2N3/PQ5P/7K w - - 0 1',
     game: 'Petrosian–Spassky, Match 1966 (Game 10)',
-    sol: '30.Qh8+! Kxh8 31.Nxf7+ — a decoy queen sacrifice lures the king to h8, then the knight fork wins the queen back with interest.',
+    sol: '30.Qh8+! Kxh8 31.Nxf7+. The king is decoyed to h8, and the knight fork wins back the queen on g5.',
     key: 'b2h8'
   },
   {
     n: 16,
     fen: '2kr4/ppp3Pp/4RP1B/2r5/5P2/8/PP1p3P/3K4 w - - 0 1',
     game: 'Simultaneous game by Carlos Torre',
-    sol: '1.Rd6! — the rook on d8 is overloaded, guarding both d2 and g8. After 1...cxd6 2.f7 a pawn promotes; after 1...Rxd6 2.g8=Q+ Kd7 3.Qxh7+ Kc6 4.Qe4+ Kb6 5.Qb4+ Kc6 6.Qxc5+! Kxc5 7.f7 wins. (In the game White resigned!)',
+    sol: 'White resigned here, but 1.Rd6! wins: the rook on d8 is overloaded, having to cover both d2 and g8. Either 1...cxd6 2.f7, or 1...Rxd6 2.g8=Q+ Kd7 3.Qxh7+ Kc6 4.Qe4+ Kb6 5.Qb4+ Kc6 6.Qxc5+! Kxc5 7.f7.',
     key: 'e6d6'
   },
   {
     n: 17,
     fen: 'r4rk1/1p1bpp1p/2pp2p1/p1nP4/2PQP1n1/P1N2NP1/1q3PBP/R3R1K1 w - - 0 1',
     game: 'Ivkov–Larsen, Zagreb 1965',
-    sol: '17.Reb1! Qc2 18.Ne1 — the queen on b2 is trapped. The "poisoned pawn" strikes back.',
+    sol: '17.Reb1! Qc2 18.Ne1 traps the queen. Black has to give up a piece for two pawns with 18...Qxf2+. The poisoned pawn on b2 should have been left alone.',
     key: 'e1b1'
   },
   {
     n: 18,
     fen: '7k/1p4pp/pQ6/P1q5/4P3/2P1r2P/1P3Kp1/R7 b - - 0 1',
     game: 'Eliskases–Castaldi, Milan 1938',
-    sol: '1...Re1+! 2.Qxc5 g1=Q+ — the rook blocks the queen\'s guard of the promotion square, forcing the queen away.',
+    sol: '1...Re1+! is the right discovered check, because on e1 the rook blocks the line from a1 to the promotion square g1. After 2.Qxc5 g1=Q+ the new queen skewers the king and the queen on c5.',
     key: 'e3e1'
   },
   {
     n: 19,
     fen: 'Q7/p4rkp/3q4/2p1p1N1/P1P5/8/7B/7K w - - 0 1',
     game: 'Petrosian–Simagin, Moscow 1956',
-    sol: '45.Bxe5+! Qxe5 46.Qh8+! Kxh8 47.Nxf7+ — two decoys, then the same knight fork as in No. 15.',
+    sol: '45.Bxe5+! Qxe5 46.Qh8+! Kxh8 47.Nxf7+ and Black resigned. Two decoys, then the same knight fork as in No. 15.',
     key: 'h2e5'
   },
   {
     n: 20,
     fen: '1br1r1k1/p2q1ppp/1p6/4p3/1PPp1n1n/P2P1PNP/1B1Q3K/3R2NR b - - 0 1',
     game: 'Tóth–Asztalos, Ljubljana 1938',
-    sol: '1...Qxh3+! 2.Nxh3 Nf3 mate — the white knight is deflected from the defence of f3.',
+    sol: '1...Qxh3+! 2.Nxh3 Nxf3 mate. The white knight is deflected from the defence of f3.',
     key: 'd7h3'
   },
   {
     n: 21,
     fen: 'r5r1/pq2kpQ1/1p2p3/4R3/8/2P5/PP3PPP/R5K1 w - - 0 1',
     game: 'Yanofsky combination',
-    sol: '1.Rxe6+! Kxe6 2.Re1+ Kd6 3.Qf6+ — a rook sacrifice launches a decisive king hunt across the board.',
+    sol: 'White must act at once because of the threat to g2: 1.Rxe6+! Kxe6 2.Re1+ Kd6 3.Qf6+ Kc5 4.Re5+ Kc4 5.b3+ Kd3 6.Qd6+ Kc2 7.Re2+ and Black resigned. The pawn on f7 was pinned, so only the king could take, and it was pulled out of its fortress.',
     key: 'e5e6'
   },
   {
     n: 22,
     fen: 'r4nk1/pp1b2pp/4p3/3pn1N1/3q4/P2B1Q2/6PP/R4R1K w - - 0 1',
     game: 'Spielmann–Menchik, Margate 1938',
-    sol: '1.Qxf8+! Rxf8 2.Bxh7+ Kh8 3.Rxf8 mate — the queen removes the defender of h7 and opens the f-file for the rook.',
+    sol: '1.Qxf8+! Rxf8 2.Bxh7+ Kh8 3.Rxf8 mate. The queen removes the knight that defended h7 and clears the f-file for the rook.',
     key: 'f3f8'
   },
   {
     n: 23,
     fen: 'r1b4k/p1q1r1p1/2p4p/2b1PpN1/5P1Q/7P/PP2B1P1/3R1R1K w - - 0 1',
     game: 'Correspondence game',
-    sol: '1.Rd8+! Qxd8 2.Nf7+ Rxf7 3.Qxd8+ — decoy of the black queen followed by a knight fork.',
+    sol: '1.Rd8+! Qxd8 2.Nf7+ Rxf7 3.Qxd8+ Rf8 4.Qc7 and Black resigned. The black queen is decoyed to d8, and a knight fork follows.',
     key: 'd1d8'
   },
   {
     n: 24,
     fen: '3r2k1/pRp2p2/6pQ/5b2/2B5/2qP2P1/P6P/6K1 w - - 0 1',
     game: 'Mecking–Tan, Petropolis 1973',
-    sol: '25.Bxf7+! Kxf7 26.Rxc7+ Qxc7 27.Qh7+ — decoy of the king to f7, then a rook sacrifice, winning the queen.',
+    sol: '25.Bxf7+! Kxf7 26.Rxc7+ Qxc7 27.Qh7+ wins the queen. The king is decoyed to f7, and the last check is a skewer along the seventh rank.',
     key: 'c4f7'
   },
   {
     n: 25,
     fen: 'r2qkb1r/1b2nppp/pN1p4/1pp5/3NP3/1P6/1PP2PPP/R1BQR1K1 w - - 0 1',
     game: 'Lehmann–Donner, Beverwijk 1965',
-    sol: '14.Nf5! Not 14.Nxa8 cxd4, when the knight may be trapped. After 14...Qxb6 15.Nxd6+ a discovered check wins the queen; after 14...Nxf5 15.exf5 comes with discovered check and the rook falls next.',
+    sol: '14.Nf5! is better than 14.Nxa8 cxd4, when Black hopes to trap the knight. After 14...Qxb6 15.Nxd6+ White can win the queen with a discovered check. After 14...Nxf5 15.exf5+ the pawn recaptures with discovered check, and there is time to take the rook on a8.',
     key: 'd4f5'
   },
   {
     n: 26,
     fen: 'r1r3k1/2pq2pp/bp3p2/p7/P1NPp3/1P2P3/2R1QPPP/2R3K1 w - - 0 1',
     game: 'Charousek–Chigorin, 1896',
-    sol: '23.Nxb6! After 23...cxb6 the rook on a8 is overloaded: 24.Qxa6! Rxa6 25.Rxc8+ Kf7 26.R1c7 and the pin regains the queen. 23...Bxe2 24.Nxd7 is worse for Black than 23...Qe8 24.Nc4, as played.',
+    sol: '23.Nxb6! If 23...cxb6 24.Qxa6! the rook on a8 is overloaded: 24...Rxa6 25.Rxc8+ Kf7 26.R1c7 and the pin wins back the queen. In the game 23...Qe8 24.Nc4 left White a pawn up, and he won later.',
     key: 'c4b6'
   },
   {
     n: 27,
     fen: 'r2qr1k1/pbp1bp2/1pn3pB/8/3pN3/P1PB1Q2/1P3PP1/R3K2R w - - 0 1',
     game: 'German correspondence game',
-    sol: '1.Qxf7+! Black resigned. A mating pattern follows after Bc4+, exploiting the exposed king.',
+    sol: '1.Qxf7+! Black resigned: 1...Kxf7 2.Bc4+ leads to a nice mating pattern.',
     key: 'f3f7'
   },
   {
     n: 28,
     fen: 'r1r3k1/Bn2qp1p/2p3pb/1p2n3/1P2Pp2/1NP4P/4B1P1/R2R1QK1 b - - 0 1',
-    game: 'Fernpartie (correspondence)',
-    sol: '1...f3! White resigned. The h6-e3 diagonal opens; Black threatens ...Rxa7 followed by the double attack ...Be3+, winning a piece in all variations.',
+    game: 'Correspondence game',
+    sol: '1...f3! White resigned. The diagonal from h6 to e3 is opened, and Black is ready for ...Rxa7 followed by the double attack ...Be3+, winning a piece in all variations.',
     key: 'f4f3'
   },
   {
     n: 29,
     fen: 'r1q2rk1/1p2bppp/1Qp5/p2pPb2/1P3n2/PBP2N2/1B3PPP/R3R1K1 b - - 0 1',
     game: 'Showalter–Pillsbury, 1898',
-    sol: '18...Nxg2! 19.Kxg2 Bh3+ — the knight sacrifice breaks open the king position, winning decisively.',
+    sol: '18...Nxg2! breaks up the king position: 19.Kxg2 Bh3+ followed by ...Qg4 leads to mate. In the game Black won easily after 19.Red1 Be4 20.Nd2 Ra6 21.Qd4 Nf4.',
     key: 'f4g2'
   },
   {
     n: 30,
     fen: '2r2rk1/pb2bppp/4pn2/qp2B3/8/1P3NP1/P3PPBP/1QR2RK1 w - - 0 1',
     game: 'Golombek–Minev, Moscow 1956',
-    sol: '17.Ng5! — threatens Bxf6 and Qxh7 mate, and unmasks the bishop on g2, which now attacks the unprotected bishop on b7.',
+    sol: '17.Ng5! threatens mate with Bxf6 and Qxh7, and unmasks the bishop on g2 against the unprotected bishop on b7. The bishop on e7 is unprotected too: 17...h6 18.Bxf6 hxg5 19.Bxe7.',
     key: 'f3g5'
   },
   {
     n: 31,
     fen: 'r4rk1/4bp1p/1q2p1p1/1b2B1Nn/1p3P2/3B3Q/1PP3PP/3R1R1K w - - 0 1',
     game: 'Neumann–Hernandez, Dresden 1969',
-    sol: '1.Qxh5! Black resigned: 1...gxh5 2.Bxh7 is mate.',
+    sol: '1.Qxh5! Black resigned because of 1...gxh5 2.Bxh7 mate.',
     key: 'h3h5'
   },
   {
     n: 32,
     fen: 'r4k1r/4Rppp/n1N2n2/1q1p1Q2/5B2/8/PPP2PPP/2KR4 w - - 0 1',
     game: 'Deschauer–Menke, correspondence',
-    sol: '1.Qxf6! Black resigned. After 1...gxf6 2.Bh6+ Kg8 3.Re3 (or 3.Re4) White threatens mate with Ne7 and on the g-file.',
+    sol: '1.Qxf6! Black resigned. After 1...gxf6 2.Bh6+ Kg8 3.Re3 (or Re4) White threatens mate both on e7 and on the g-file.',
     key: 'f5f6'
   },
   {
     n: 33,
     fen: '3q1rk1/pp5p/2p3pn/5p2/1PPb1P2/6nP/P2BN1PK/R1Q1R3 b - - 0 1',
     game: 'Schwind–Stern, correspondence 1954',
-    sol: '1...Ng4+! 2.Kxg3 Bf2+ 3.Kf3 Qd3+ 4.Be3 Qe4 mate. If 2.hxg4 then 2...Qh4 mate.',
+    sol: '1...Ng4+! 2.Kxg3 Bf2+ 3.Kf3 Qd3+ 4.Be3 Qe4 mate. The other capture also loses: 2.hxg4 Qh4 mate.',
     key: 'h6g4'
   },
   {
     n: 34,
     fen: 'r2q1rk1/6p1/3p3p/p2Pp3/5bP1/1PNR1p1P/PQ3P2/5R1K b - - 0 1',
     game: 'Rothgen–Petz, correspondence',
-    sol: '1...e4! 2.Nxe4 Be5! and White resigned — the f3 pawn is now protected with tempo, so ...Qh4 decides.',
+    sol: '...Qh4 wins if the pawn on f3 is defended, and Black manages that with gain of time: 1...e4! 2.Nxe4 Be5! attacks the queen and opens the f-file for the rook. White resigned.',
     key: 'e5e4'
   },
   {
     n: 35,
     fen: '6k1/5rp1/4Nb1p/2p5/4Q3/1r5P/q5P1/3R1R1K w - - 0 1',
     game: 'Levy–Feller, Portugal 1969',
-    sol: '1.Rxf6! Rxf6 2.Rd8+ Kf7 3.Ng5+! hxg5 4.Qe8 mate — first the guard of d8 is removed, then the knight clears the e-file with check.',
+    sol: '1.Rxf6! removes the bishop that guarded d8. Then 1...Rxf6 2.Rd8+ Kf7 3.Ng5+! hxg5 4.Qe8 mate: the knight, which was in the way on the e-file, moves with check.',
     key: 'f1f6'
   },
   {
     n: 36,
     fen: '2r4k/1p1b3p/p3p2Q/3pqp2/1P6/6RK/8/7R w - - 0 1',
     game: 'Pillsbury–Maróczy, Paris 1900',
-    sol: '1.Qxh7+! Kxh7 2.Kg2+ — discovered check from the rook on h1 delivers mate. A beautiful rook-endgame pattern.',
+    sol: '1.Qxh7+! Kxh7 2.Kg2 mate. The king steps aside and the rook on h1 gives the discovered check.',
     key: 'h6h7'
   },
   {
     n: 37,
     fen: '8/pppk3p/6p1/6r1/2P2n2/1P3PN1/PB1Pb1rP/R5RK b - - 0 1',
     game: 'Correspondence game',
-    sol: '1...Rf2! 2.Nxe2 Rh5! and a quick mate, e.g. 3.Rge1 Rhxh2+ 4.Kg1 Rfg2+ 5.Kf1 Rh1+. The white knight is deflected from the defence.',
+    sol: '1...Rf2! sharpens the threat on f3 and deflects the knight: 2.Nxe2 Rh5! with a quick mate, for example 3.Rge1 Rhxh2+ 4.Kg1 Rfg2+ 5.Kf1 Rh1+.',
     key: 'g2f2'
   },
   {
     n: 38,
     fen: 'r1b1k2r/pp1pppbp/2n2np1/q7/3NP3/2N1B2P/PPPQ1PP1/R3KB1R b - - 0 1',
     game: 'Pogats–Bilek, Budapest 1961',
-    sol: '8...Nxe4! wins a pawn by unmasking the queen. 9.Nxe4 Qxd2+ removes the guard of d4; after 9.Nxc6 the queen sells itself dearly: 9...Qxc3! 10.Qxc3 Bxc3+.',
+    sol: '8...Nxe4! wins a pawn by unmasking. If 9.Nxe4 Qxd2+ the defence of d4 is removed. If 9.Nxc6 the black queen sells itself as dearly as possible: 9...Qxc3! 10.bxc3 Nxd2 11.Bd4 Bxd4 12.cxd4 Nxf1 13.Nb4 and White is a pawn down.',
     key: 'f6e4'
   },
   {
     n: 39,
     fen: '5nk1/pp2q1pp/2p1Pp2/8/2B4P/6P1/PPP5/2KQ4 w - - 0 1',
-    game: 'Spassky–Donner, Leiden 1970',
-    sol: '27.Qd8! — the uncanny power of the discovered check threat. Black resigned rather than face the crushing follow-up.',
+    game: 'Spassky–Donner, Leyden 1970',
+    sol: '27.Qd8! The power of the discovered check: 27...Qxd8 28.e7+ and the pawn captures on d8. Black resigned.',
     key: 'd1d8'
   },
   {
     n: 40,
     fen: 'rn2kb1r/pp2pp1p/2p2p2/8/8/3Q1N2/qPPB1PPP/2KR3R w - - 0 1',
     game: 'Koltanowski, blindfold game, Antwerp 1931',
-    sol: '13.Qd8+! Kxd8 14.Ba5+ and mate next move — a double check, as in Réti–Tartakower, Vienna 1910.',
+    sol: '13.Qd8+! Kxd8 14.Ba5+ is a double check, with mate next move. The model is the famous game Reti-Tartakower, Vienna 1910.',
     key: 'd3d8'
   },
   {
     n: 41,
     fen: 'r1bq3r/3pb1pp/p4n2/2p1k3/1p2P3/7Q/PPP2PPP/RNB2RK1 w - - 0 1',
     game: 'Opening theory (Ruy Lopez)',
-    sol: '13.Bf4+! Kxe4 14.Re1+! Kxf4 15.Qg3+ Kf5 16.Re5 mate, or 14...Kd5 15.Qf3+ and mate next move. A magnetic sacrifice; 13...Kxf4 allows 14.Qf5 mate.',
+    sol: '13.Bf4+! cuts off the retreat of the king. Taking the bishop allows mate at once: 13...Kxf4 14.Qf5 mate. After 13...Kxe4 14.Re1+! White mates with 14...Kxf4 15.Qg3+ Kf5 16.Re5 mate or with 14...Kd5 15.Qf3+ and mate next move.',
     key: 'c1f4'
   },
   {
     n: 42,
     fen: '5r2/4Q1bk/3p2pp/Rp5q/1P1p4/3P2P1/3BPP1P/6K1 b - - 0 1',
     game: 'Benko–Rejfir, Moscow 1956',
-    sol: '31...Rxf2! 32.Kxf2 Qxh2+ 33.Kf3 Qh1+ — draw by perpetual check. White must return to f2: 34.Kf4 Qf1+ and 34.Kg4 Qh5+ both lead to mate.',
+    sol: 'Black stands badly but saves himself: 31...Rxf2! 32.Kxf2 Qxh2+ 33.Kf3 Qh1+ is a draw by perpetual check. White must go back to f2, because 34.Kf4 Qf1+ and 34.Kg4 Qh5+ both lead to mate.',
     key: 'f8f2'
   },
   {
     n: 43,
     fen: '8/2k2p2/5b2/1R3p1P/1p6/r1P1q1P1/4Q3/1K3B2 b - - 0 1',
     game: 'Unnamed game',
-    sol: '39...Ra1+! 40.Kxa1 Qxc3+ 41.Ka2 Qa3+ 42.Kb1 Qb3+ White resigned: 43.Kc1 Bg5+ 44.Qd2 Qc3+. The rook decoy opens the long diagonal with tempo.',
+    sol: '39...Ra1+! 40.Kxa1 Qxc3+ decoys the king and opens the diagonal with gain of time. After 41.Ka2 Qa3+ 42.Kb1 Qb3+ White resigned because of 43.Kc1 Bg5+ 44.Qd2 Qc3+.',
     key: 'a3a1'
   },
   {
     n: 44,
     fen: 'r2qr1k1/1p2bppp/1np2p2/p4b2/2PP1B1P/3B1N2/PP1Q1PP1/2KR3R b - - 0 1',
     game: 'Goethart–Polak, Amsterdam 1936',
-    sol: '13...Nxc4! 14.Bxc4 Bb4 traps the queen. Otherwise Black has won an important pawn and gets the square d5.',
+    sol: '13...Nxc4! After 14.Bxc4 Bb4 the white queen is trapped. Otherwise Black has won an important pawn and gets the square d5.',
     key: 'b6c4'
   },
   {
     n: 45,
     fen: '1r4k1/p4p1p/6pb/8/8/1N1RP1P1/Pr1R3P/6K1 b - - 0 1',
     game: 'Porath–Barcza, Moscow 1956',
-    sol: '29...R8xb3! 30.axb3 Rxd2 — White resigned, since 31.Rxd2 Bxe3+ 32.Rf2 gives Black a won pawn endgame.',
+    sol: '29...R8xb3! 30.axb3 Rxd2 and White resigned, since 31.Rxd2 Bxe3+ 32.Rf2 leaves Black with a won pawn endgame. Twice the defence is removed, and then comes a double attack.',
     key: 'b8b3'
   },
   {
     n: 46,
     fen: '4r3/pkpn1Rrp/1p2p1p1/3pP1B1/q2P4/P1P2Q2/2P2P1P/3R2K1 b - - 0 1',
     game: 'Gligoric–Matulovic, Zurich 1959',
-    sol: '25...Nxe5! 26.dxe5 Rxf7 27.Qxf7 Qg4+ — a double attack wins the rook on d1 with check.',
+    sol: '25...Nxe5! 26.dxe5 Rxf7 27.Qxf7 Qg4+ and the queen takes the rook on d1 with check. The fourth rank was opened for the black queen.',
     key: 'd7e5'
   },
   {
     n: 47,
     fen: 'r2q1rk1/pbp1bppp/1p3n2/3p4/3PnB2/P1NBPN2/1PQ2PPP/R3K2R w - - 0 1',
     game: 'Sultan Khan–Capablanca (variation)',
-    sol: '12.Bxc7! Qxc7 13.Nxe4 wins a pawn: the queen is decoyed to an unprotected square, and 13...Qxc2 is met by the zwischenzug 14.Nxf6+.',
+    sol: '12.Bxc7! Qxc7 13.Nxe4 wins a pawn. The black queen was decoyed to an unprotected square, and 13...Qxc2 is met by the zwischenzug 14.Nxf6+. Both players saw this, and the position did not arise in the game.',
     key: 'f4c7'
   },
   {
     n: 48,
     fen: '3r1r1k/pbq2ppp/6n1/2p5/8/P3P2P/BBQ2PP1/1RR3K1 w - - 0 1',
     game: 'Taimanov–Darga, Moscow 1956',
-    sol: '23.Bxg7+! Kxg7 24.Qb2+ Kg8 25.Qxb7 — a bishop sacrifice wins a pawn and reaches a winning endgame.',
+    sol: '23.Bxg7+! Kxg7 24.Qb2+ and 25.Qxb7 wins a pawn by a simple double attack, with a won endgame. The other way is a trap: 23.Qxc5? Rd1+! costs White the queen.',
     key: 'b2g7'
   },
   {
     n: 49,
     fen: 'r3bk1r/1pp2p2/p1p1qNn1/4P1Q1/8/8/PPP2PP1/R1BR2K1 w - - 0 1',
     game: 'Richter–Kahn, Prague 1931',
-    sol: '25.Qh6+! Ke7 26.Ng8+ — Black resigned. After 26...Rxg8 27.Bg5+ f6 28.exf6+ Kf7 29.Qh7+ is decisive.',
+    sol: '25.Qh6+! Ke7 26.Ng8+ and Black resigned because of 26...Rxg8 27.Bg5+ f6 28.exf6+ Kf7 29.Qh7+. Taking the queen is no better: 25...Rxh6 26.Bxh6+ Ke7 27.Ng8 mate.',
     key: 'g5h6'
   },
   {
     n: 50,
     fen: '2b3k1/4b1P1/p2pp1p1/2q1P2p/1r3r2/2NB3Q/1PP5/2KR2R1 w - - 0 1',
     game: 'Lobigas–Micheli, Skopje 1972',
-    sol: '27.Qxh5! Black resigned. After 27...gxh5 both a file and diagonal open, allowing 28.Bh7+ deflection and pawn promotion.',
+    sol: '27.Qxh5! Black resigned. After 27...gxh5 a file and a diagonal are open, and 28.Bh7+ deflects the king, followed by promotion of the pawn and mate.',
     key: 'h3h5'
   },
   {
     n: 51,
     fen: '6k1/pbpp2pp/1p2p3/7q/2P1B3/P4r2/1P2nPPP/RQ3R1K b - - 0 1',
     game: 'Zavadil–Engel',
-    sol: '1...Rh3! 2.gxh3 Qf3+ — the rook sacrifice opens the h-file and forces mate. A model rook sacrifice.',
+    sol: '1...Rh3! 2.gxh3 Qf3+ 3.Bxf3 Bxf3 mate. Mate in three moves.',
     key: 'f3h3'
   },
   {
     n: 52,
     fen: '2r1r1k1/2q4p/p5p1/1p1pn3/6nQ/PP1B4/2P3PP/2R1R1NK b - - 0 1',
     game: 'Slade–Hooper',
-    sol: '1...Nxd3! 2.cxd3 Qxh2+! 3.Qxh2 Nf2 mate — line-opening, deflection, then the classic smothered mate.',
+    sol: '1...Nxd3 2.cxd3 Qxh2+! 3.Qxh2 Nf2 mate. First a line is opened, then the queen is deflected, and at last comes the smothered mate.',
     key: 'e5d3'
   },
   {
     n: 53,
     fen: '5rk1/p4pp1/4qb2/1p2p1p1/1Pp1N1r1/8/PP4QP/R1B2R1K w - - 0 1',
     game: 'de Bondt–Seele',
-    sol: '1.Rxf6! gxf6 2.Qxg4 — Rg4 and Kg8 are a knight-fork apart, so the rook clears the way. Alternatively 1...Rxe4 2.Rxe6 also wins.',
+    sol: '1.Rxf6! The rook on g4 and the king on g8 are a knight fork apart: 1...Qxf6 2.Nxf6+, or 1...gxf6 2.Qxg4. Black can use the back rank, but after 1...Rxe4 2.Rxe6 Re1+ 3.Qg1 Rxg1+ 4.Kxg1 fxe6 5.Bxg5 he is left with isolated doubled pawns for the piece.',
     key: 'f1f6'
   },
   {
     n: 54,
     fen: '6k1/6p1/5b2/8/5P2/1P5P/2rp2P1/3R2BK b - - 0 1',
     game: 'Unnamed game',
-    sol: '1...Bd4! 2.Bxd4 Rc1 (pin) 3.Kh2 Rxd1 4.Be3 Rh1+ — the bishop decoy forces a winning rook endgame.',
+    sol: '1...Bd4! stops Be3. Then 2.Bxd4 Rc1 pins the rook, and 3.Kh2 Rxd1 4.Be3 Rh1+ wins. In the game White tried 2.g3 Bxg1 3.Kg2 but had to give up soon.',
     key: 'f6d4'
   },
   {
     n: 55,
     fen: '4r1k1/p4pp1/1p6/3r4/P1Nb2q1/6Pp/1P1R1P1P/3R1QK1 b - - 0 1',
     game: 'Novotelnov–Averbach',
-    sol: '1...Bxf2+! 2.Qxf2 Qxd1+ — the bishop sacrifice deflects the queen, then wins the rook with check.',
+    sol: '1...Bxf2+! works against every reply: 2.Qxf2 Qxd1+, 2.Rxf2 Rxd1, 2.Kxf2 Rf5+ with a skewer, or 2.Kh1 Qf3+ and mate next move.',
     key: 'd4f2'
   },
   {
     n: 56,
     fen: '2kr4/pbp2p2/5q1p/4p3/8/3PBp2/PPPQ1RrP/R6K b - - 0 1',
     game: 'Best–Muir, correspondence 1968',
-    sol: '1...Rxh2+! White resigned. After 2.Rxh2 f2+ leads to mate, and 2.Kxh2 Qh4+ 3.Kg1 Rg8+ is equally deadly.',
+    sol: '1...Rxh2+! White resigned. Moving the f2-rook opens the diagonal for a discovered check: 2.Rxh2 f2+ 3.Rg2 Qh4 mate. Just as bad is 2.Kxh2 Qh4+ 3.Kg1 Rg8+.',
     key: 'g2h2'
   },
   {
     n: 57,
     fen: 'r1q1r1nk/pppbBQpp/8/4p1N1/8/2P5/P4PPP/R2R2K1 w - - 0 1',
     game: 'Keffler–Kocem, 1971',
-    sol: '18.Bf8! Rxf8 19.Rxd7 — the bishop sacrifice deflects the rook, then the queen on d7 falls. Smothered mate threat seals the deal.',
+    sol: '18.Bf8! Rxf8 19.Rxd7 with a smothered mate or the win of the queen. White threatens 20.Qxg8+ Rxg8 21.Nf7 mate. The immediate Rxd7 is also good, but less accurate.',
     key: 'e7f8'
   },
   {
     n: 58,
     fen: 'r1bkn2n/pp3p2/3P3p/8/8/5B2/PP3PPP/2R1R1K1 w - - 0 1',
     game: 'Kikovic–Forintos, 1958',
-    sol: '1.Rxc8+! Rxc8 2.d7 Kxd7 3.Bg4+ — a rook deflection sets up a pawn fork and bishop skewer winning a piece.',
+    sol: '1.Rxc8+! Rxc8 2.d7 forks two pieces, and the rook on c8 cannot capture on d7. After 2...Kxd7 3.Bg4+ the skewer wins a piece for a pawn.',
     key: 'c1c8'
   },
   {
     n: 59,
     fen: 'r4rk1/pbp2ppp/1p3Q2/8/2P5/2BR3P/PP2qPP1/6K1 b - - 0 1',
     game: 'Unnamed game',
-    sol: '1...Qg4! wins. After 2.hxg4 gxf6 the g-file is harmless, and Black has an extra rook with a winning position.',
+    sol: 'Black is a rook up and only has to avoid mate; the greedy 1...gxf6?? 2.Rg3+ loses. 1...Qg4! wins: after 2.hxg4 gxf6 the g-file is no longer dangerous, and 2.Rg3 Qxg3 is no better for White.',
     key: 'e2g4'
   },
   {
     n: 60,
     fen: '4r2k/1p4r1/2p5/p1bq3p/3B1P2/P2Q2R1/5K2/6R1 w - - 0 1',
     game: 'Miszto–NN, Poland 1955',
-    sol: '1.Qh7+! Kxh7 2.Rxg7+ Kh8 3.Rg8+ Kh7 4.R1g7+ Kh6 5.Rg6+ Kh7 6.R8g7+ Kh8 7.Rh6 mate — a brilliant rook mill with the pinned bishop keeping guard.',
+    sol: '1.Qh7+! Kxh7 2.Rxg7+ Kh8 3.Rg8+ Kh7 4.R1g7+ Kh6 5.Rg6+ Kh7 6.R8g7+ Kh8 7.Rh6 mate. The queen sacrifice is a decoy that wins a tempo, and the pinned bishop on d4 still plays its part in the mate.',
     key: 'd3h7'
   },
   {
     n: 61,
     fen: 'rb5k/1b1N2p1/p4n1p/np6/8/P1PQ2Pq/BP1B1P1P/4R1K1 w - - 0 1',
     game: 'Neumann–NN, 1956',
-    sol: '1.Re8+! Nxe8 2.Qh7+! Kxh7 3.Nf8+ Kh8 4.Ng6+ — perpetual check. The rook deflects the knight so the knight fork on f8 works.',
+    sol: 'White is a piece down and mate threatens on g2, but he can draw: 1.Re8+! Nxe8 2.Qh7+! Kxh7 3.Nf8+ Kh8 4.Ng6+ with perpetual check. The rook sacrifice deflects the knight from h7. Larsen warns against 1.Qh7+ Nxh7 2.Re8+ Nf8 3.Rxf8+ Kh7, where the rook blocks the knight check on f8, but a computer check shows that this also draws with 4.Bg8+ Kg6 5.Bf7+ Kh7.',
     key: 'e1e8'
   },
   {
     n: 62,
     fen: '5q1k/8/8/7r/1P2Q3/8/7P/6RK b - - 0 1',
     game: 'Ruster–Busch, correspondence',
-    sol: '1...Rxh2+! 2.Kxh2 Qh6+! 3.Kg3 Qh2+ 4.Kf3 Qf2+ 5.Kg4 Qh4+ 6.Kf5 Qf6+ — stalemate or perpetual check. A beautiful queen hunt.',
+    sol: '1...Rxh2+! 2.Kxh2 Qh6+! 3.Kg3 Qh2+ 4.Kf3 Qf2+ 5.Kg4 Qh4+ 6.Kf5 Qf6+ is a draw: stalemate if White takes the queen, otherwise perpetual check.',
     key: 'h5h2'
   },
   {
     n: 63,
     fen: '2r2r1k/4ppRp/p4n1P/6R1/2q1p3/8/PpN5/1K4Q1 w - - 0 1',
-    game: 'Unknown',
-    sol: '1.Rc5! — the threat is Rxh7+ followed by Qg7. The rook on g5 was blocking the queen, so it moves with tempo.',
+    game: 'Unnamed game',
+    sol: '1.Rc5! mates or wins the queen. The rook was in the way of its own queen on the g-file, and it leaves with gain of time. The threat is Rxh7+ followed by Qg7.',
     key: 'g5c5'
   },
   {
     n: 64,
     fen: 'r3k3/1b3qbp/p4Qp1/npp5/8/2P5/P4PPP/R2R2K1 w - - 0 1',
-    game: 'Unknown',
-    sol: '1.Rd8+! Rxd8 2.Re1+ — the rook decoys the Black rook to d8 so it can no longer defend. Then Re1+ is decisive.',
+    game: 'Unnamed game',
+    sol: '1.Rd8+! Rxd8 2.Re1+ wins easily. After 2...Kf8 3.Qxd8+ we see the point: the rook was decoyed to d8, because a piece does not control the square it stands on. If 2...Kd7 3.Qxf7+ White takes the bishop on g7 next.',
     key: 'd1d8'
   },
   {
     n: 65,
     fen: '5r1k/4q2p/p5pP/2pQ4/P2p1R2/8/1PP3P1/7K w - - 0 1',
     game: 'Wade–Gudmundsson, Reykjavik 1964',
-    sol: '1.Qe5+! Black resigned — back rank threat and deflection. The queen sacrifice forces the Black queen off the defence.',
+    sol: '1.Qe5+! Black resigned: 1...Qxe5 2.Rxf8 mate. Back rank and deflection.',
     key: 'd5e5'
   },
   {
     n: 66,
     fen: 'r3br1k/pp5p/4B1p1/4NpP1/P2Pn3/q1PQ3R/7P/3R2K1 w - - 0 1',
     game: 'Capablanca–Vassaux',
-    sol: '1.Rxh7+! Kxh7 2.Qh3+ — and mate next move. The rook sacrifice opens the h-file for the decisive queen check.',
+    sol: '1.Rxh7+! Kxh7 2.Qh3+ and mate next move.',
     key: 'h3h7'
   },
   {
     n: 67,
     fen: '7k/6rp/5qb1/1pQp2R1/p4p2/P1P2p2/1P5P/3n1BRK b - - 0 1',
     game: 'Kottnauer–Johannessen, Tel Aviv 1964',
-    sol: '44...Rc7! White resigned — the queen cannot move due to mate on f2, and 45.Rxg6 hxg6 46.Rxg6 Qxg6 does not help.',
+    sol: '44...Rc7! White resigned. The white queen cannot leave the defence of f2, where mate threatens, and 45.Rxg6 hxg6 46.Rxg6 Qxg6 does not help either.',
     key: 'g7c7'
   },
   {
     n: 68,
     fen: '6rk/pQ5p/B2R4/3n3r/3Np2q/5pP1/PPP2P1P/4R1K1 w - - 0 1',
     game: 'Oneskis–Hama, 1956',
-    sol: '1.Nxf3! exf3 2.Qg7+! — after 2...Rxg7 3.Re8+ Rg8 4.Rxg8+ Kxg8 5.gxh4, White wins. The knight clears the way for the queen sacrifice.',
+    sol: '1.Nxf3! exf3 2.Qg7+! After 2...Rxg7 3.Re8+ Rg8 4.Rxg8+ Kxg8 the pawn on g3 is no longer pinned and 5.gxh4 wins. Taking with the king is a better practical chance, but White still wins with accurate play.',
     key: 'd4f3'
   },
   {
     n: 69,
     fen: '2k2r2/2p5/1pq5/p1p1n3/P1P2n2/1R4Pp/2QR4/6K1 b - - 0 1',
     game: 'Bogoljubow–Monticelli, San Remo 1930',
-    sol: '1...Ne2+! 2.Rxe2 Rf1+! 3.Kxf1 Qh1+ 4.Kf2 Ng4 mate — the rook on e2 blocks the king, a classic magnetic sacrifice.',
+    sol: '1...Ne2+ 2.Rxe2 Rf1+! 3.Kxf1 Qh1+ 4.Kf2 Ng4 mate. A line opening and a magnetic sacrifice, and in the end the rook on e2 is in the way of its own king.',
     key: 'f4e2'
   },
   {
     n: 70,
     fen: '2br1k2/5pp1/7p/p2B4/2q3P1/7P/3Q1P2/4R1K1 w - - 0 1',
     game: 'Ekenberg–Keres, Lidköping 1944',
-    sol: '37.Re8+! Unpinning — 37...Rxe8 38.Bxc4 or 37...Kxe8 38.Qe3+. The rook breaks the pin and wins material.',
+    sol: '37.Re8+! breaks the pin: 37...Rxe8 38.Bxc4 or 37...Kxe8 38.Qe3+. Another win, based on the back rank, is 37.Bc6 and if 37...Bd7 then 38.Qd6+ or 38.Qxa5.',
     key: 'e1e8'
   },
   {
     n: 71,
     fen: 'r1r3k1/1q2bp1p/4p1p1/1b2B3/1p4Q1/1P1BR3/P4PPP/R5K1 w - - 0 1',
     game: 'Pelitov–Liebert, Albena 1973',
-    sol: '26.Bxg6! fxg6 27.Qxe6+ Kf8 28.Rf3+ Ke8 29.Qf7+ Black resigns — both f7 and g6 pawns were overloaded.',
+    sol: '26.Bxg6! Two pawns covered g6, but both were overloaded: 26...hxg6 27.Rh3, or 26...fxg6 27.Qxe6+ Kf8 28.Rf3+ Ke8 29.Qf7+ and Black resigned.',
     key: 'd3g6'
   },
   {
     n: 72,
     fen: '2r4R/p2knrR1/1p1p4/2p1p1p1/2P1B3/2PP1P2/P5K1/8 w - - 0 1',
-    game: 'Unknown',
-    sol: '1.Bc6+! — 1...Kxc6 2.Rxc8+, 1...Nxc6 2.Rxf7+, 1...Rxc6 2.Rxf7, or 1...Ke6 2.Rh6+ Rf6 3.Bd7+! winning the rook.',
+    game: 'Unnamed game',
+    sol: '1.Bc6+! No capture works: 1...Nxc6 2.Rxf7+, 1...Kxc6 2.Rxc8+ or 1...Rxc6 2.Rxf7. After 1...Ke6 2.Rh6+ Rf6 comes the deflection 3.Bd7+! Kxd7 4.Rxf6 with an easy win.',
     key: 'e4c6'
   },
   {
     n: 73,
     fen: 'r2qk2r/1p1nbp1p/p1b1p1pB/2NpP3/1P1P2Q1/P2B4/5PPP/1RR3K1 w - - 0 1',
     game: 'Thornblom–Seeger, Stockholm 1974',
-    sol: '20.Nxe6! fxe6 21.Qxg6+ hxg6 22.Bxg6 mate — a beautiful mating pattern exploiting the overloaded defences.',
+    sol: '20.Nxe6! fxe6 21.Qxg6+ hxg6 22.Bxg6 mate. The black knight on d7 had taken away the king\'s escape square.',
     key: 'c5e6'
   },
   {
     n: 74,
     fen: '8/2k2p2/1p1p1q2/p1pPpPp1/P1P2nP1/1P2KPN1/3R3r/1Q6 b - - 0 1',
     game: 'Holm–Stoltz, Stockholm',
-    sol: '48...e4! 49.Nxe4 Qd4+! 50.Rxd4 Re2 mate — first the diagonal is opened, then the white rook is deflected from the second rank.',
+    sol: '48...e4! 49.Nxe4 Qd4+ 50.Rxd4 Re2 mate. First the diagonal is opened, and then the white rook is deflected. Taking the rook allows mate at once: 49.Rxh2 Qd4 mate.',
     key: 'e5e4'
   },
   {
     n: 75,
     fen: '6k1/ppr1r2p/1nq2pp1/3p4/6NR/1PPQ1PP1/P4PK1/7R w - - 0 1',
     game: 'Walther–Duckstein, Zurich 1959',
-    sol: '33.Rxh7! Rxh7 34.Qxg6+ Kh8 35.Nxf6 — the rook sacrifice opens lines for a decisive attack on the king.',
+    sol: '33.Rxh7! Rxh7 34.Qxg6+ Kh8 35.Nxf6 wins easily. In time trouble White missed this. The other sacrifice fails, because after 33.Qxg6+ hxg6 34.Rh8+ the king walks out via e6.',
     key: 'h4h7'
   },
   {
     n: 76,
     fen: 'r7/1bb2p1k/p1n2rpp/1p1q4/1PpP4/P3BNP1/3QBPKP/R3R3 b - - 0 1',
-    game: 'Unknown',
-    sol: '1...Rxf3! 2.Bxf3 Qxf3+! 3.Kxf3 Nxd4+ 4.Kg4 Bc8+ 5.Kh4 Nf3 mate — a magnetic queen sacrifice leads to a model smothered mate.',
+    game: 'Unnamed game',
+    sol: '1...Rxf3! 2.Bxf3 Qxf3+! 3.Kxf3 Nxd4+ 4.Kg4 Bc8+ 5.Kh4 Nf3 mate. The queen is a magnetic sacrifice that draws the king out.',
     key: 'f6f3'
   },
   {
     n: 77,
     fen: '2r4k/p2n1p1p/qp2p1pQ/1b1pP3/3P2NP/6P1/1P3PB1/2R3K1 w - - 0 1',
     game: 'Perfors–Smit',
-    sol: '1.Rc7! — the deflection 1...Rxc7 2.Nf6 leads to a quick mate, while 1...Rg8 2.Rxd7 Bxd7 3.Nf6 wins material.',
+    sol: '1.Rc7! If 1...Rxc7 2.Nf6 the rook is deflected and mate follows quickly. The main line is 1...Rg8 2.Rxd7 Bxd7 3.Nf6 Rg7 4.Nxh7 Kg8 5.Nf6+ Kf8 6.Nxd7+ and wins.',
     key: 'c1c7'
   },
   {
     n: 78,
     fen: 'r5k1/pp3pbp/2pprnp1/q3n3/2P1P3/P1N1B1PP/1P3P2/R2QRBK1 b - - 0 1',
     game: 'Vaisman–Levin, 1968',
-    sol: '15...Nxe4! wins a pawn — 16.Nxe4 Qxe1! and the knight fork from e4 opens the e-file with a double attack.',
+    sol: '15...Nxe4! wins a pawn because of 16.Nxe4 Qxe1!. After 17.Qxe1 Nf3+ the knight fork wins back the queen and also opens the file from e6 to e4.',
     key: 'f6e4'
   },
   {
     n: 79,
     fen: '3r4/2nnR2p/3p2k1/p1pPp1p1/N1P1P3/P2N2P1/6KP/8 w - - 0 1',
     game: 'Barcza–Gligoric, Zurich 1959',
-    sol: '32.Naxc5! dxc5 33.Rxd7 — Black\'s king just stepped into a knight fork. After 32...Nxc5 33.Nxc5 Ne8 34.Nb7 Rc8 35.c5 the passed pawn decides.',
+    sol: 'The black king has just stepped within reach of a knight fork: 32.Naxc5! dxc5 33.Rxd7! Rxd7 34.Nxe5+ forks king and rook. The game went 32...Nxc5 33.Nxc5 Ne8 34.Nb7 Rc8 35.c5 dxc5 36.d6 Nf6 37.Re6 and Black resigned.',
     key: 'a4c5'
   },
   {
     n: 80,
     fen: '3r1k2/1pq2Pb1/2p4Q/p7/P1n5/2P4P/2P5/R3R2K w - - 0 1',
     game: 'Popov–Buljovcic, 1966',
-    sol: '26.Re8+! Rxe8 27.Qxg7+! Kxg7 28.fxe8=N+! — an underpromotion to a knight delivers the decisive fork.',
+    sol: '26.Re8+! Rxe8 27.Qxg7+! Kxg7 28.fxe8=N+! and the new knight forks king and queen.',
     key: 'e1e8'
   },
   {
     n: 81,
     fen: '8/6R1/4p2Q/4kp2/6PK/1r6/6q1/8 w - - 0 1',
-    game: 'Unknown',
-    sol: '1.Qxe6+! Kxe6 2.gxf5+ followed by 3.Rxg2 — the discovered attack on the black queen saves the draw.',
+    game: 'Unnamed game',
+    sol: '1.Qxe6+! Kxe6 2.gxf5+ uncovers the rook on the g-file, and after Rxg2 White keeps the draw.',
     key: 'h6e6'
   },
   {
     n: 82,
     fen: '4N2k/1p4p1/pq2p2p/3rP3/4Q1RN/P6P/1P4PK/5r2 w - - 0 1',
     game: 'Bronstein–Kottnauer, 1946',
-    sol: '1.Qh7+! — mate in three. The queen sacrifice drives the king into a mating net set up by the knight and rook.',
+    sol: 'Mate in three: 1.Qh7+! Kxh7 2.Rxg7+ Kh8 3.Ng6 mate.',
     key: 'e4h7'
   },
   {
     n: 83,
     fen: '8/7p/6pk/1P4r1/2P2QBK/R6P/6r1/6q1 b - - 0 1',
     game: 'Georgadze–Kuindzhy, Tbilisi 1973',
-    sol: '47...Qf2+!! 48.Qxf2 Rh5+ 49.Bxh5 g5 mate — a determined unpinning queen sacrifice leading to a model smothered mate.',
+    sol: '47...Qf2+! 48.Qxf2 Rh5+ 49.Bxh5 g5 mate. The black rook on g5 was pinned to its king by the white queen on f4. The queen sacrifice lures the white queen away, and the rook is free to give check.',
     key: 'g1f2'
   },
   {
     n: 84,
     fen: '2r2rk1/1b3ppp/pq2p3/1pbn2N1/3B3P/1B4P1/PPP1QP2/2KRR3 w - - 0 1',
     game: 'Ciocaltea–Sandor, Varna 1969',
-    sol: '1.Qh5! h6 2.Rxe6! fxe6 3.Qg6 (double threat) Rf6 4.Qh7+ Kf8 5.Qh8+ Ke7 6.Qxg7+ — the queen manoeuvre creates an unstoppable attack.',
+    sol: '1.Qh5 h6 2.Rxe6! fxe6 3.Qg6 with a well-known type of double threat. Then 3...Rf6 4.Qh7+ Kf8 5.Qh8+ Ke7 6.Qxg7+ and Black resigned.',
     key: 'e2h5'
   },
   {
     n: 85,
     fen: '4Rr1k/R7/5p2/6r1/6N1/6P1/6PK/8 b - - 0 1',
     game: 'Bird–Englisch',
-    sol: '1...Rh5+! 2.Kg1 Rxe8 3.Nxf6 Rh1+! 4.Kxh1 Re1+ 5.Kh2 Rh1+ 6.Kxh1 stalemate — the key is the right move order to force stalemate.',
+    sol: 'White hoped for 1...Rxe8 2.Nxf6 with a double threat. Instead Black draws with 1...Rh5+! 2.Kg1 Rxe8 3.Nxf6 Rh1+! 4.Kxh1 Re1+ 5.Kh2 Rh1+ 6.Kxh1 stalemate. The order of moves matters: first the check on h5, then the capture on e8.',
     key: 'g5h5'
   },
   {
     n: 86,
     fen: '6k1/p1r2pp1/bp5p/3p4/1Q1N4/4PPPq/PP3K1P/7R b - - 0 1',
     game: 'Yuferov–Gusev, 1973',
-    sol: '1...Bf1! White resigned — 2.Rxf1 Qxh2+ 3.Ke1 Rc1 mate; or 2.Ke1 Qg2 is equally hopeless. The bishop deflects the rook from h2.',
+    sol: '1...Bf1! White resigned. The rook must not be deflected from the defence of h2: 2.Rxf1 Qxh2+ 3.Ke1 Rc1 mate. And 2.Ke1 Qg2 is no better.',
     key: 'a6f1'
   },
   {
     n: 87,
     fen: '4rk2/bb3p1p/pq3np1/1p1nN3/3P1P2/1B1Q2NP/PP1B2PK/4R3 w - - 0 1',
     game: 'Bronstein–Wade',
-    sol: '28.Bxd5! Bxd5 29.Nd7+! Nxd7 30.Bb4+ Kg7 31.Rxe8 — first the b4 square is cleared, then a knight fork wins material.',
+    sol: '28.Bxd5! removes the knight that guarded b4. After 28...Bxd5 29.Nd7+! the knight on f6, which guarded e8, is removed too: 29...Nxd7 30.Bb4+ Kg7 31.Rxe8 with a winning position.',
     key: 'b3d5'
   },
   {
     n: 88,
     fen: '3r4/p1kb1Q1r/BppR1p1p/4pq2/8/2P3P1/PPP2P1P/2KR4 w - - 0 1',
     game: 'Keres–Schmid, Zurich 1961',
-    sol: '25.Rxc6+! Kb8 26.Qd5 Qxf2 27.Qd6+ Ka8 28.Bb7+! Kxb7 29.Rc7+ — a rook sacrifice launches a devastating mating attack.',
+    sol: '25.Rxc6+! In the game: 25...Kb8 26.Qd5 Qxf2 27.Qd6+ Ka8 28.Bb7+! Kxb7 29.Rc7+ and mate in a couple of moves. Taking the rook pulls the king out: 25...Kxc6 26.Qc4 mate.',
     key: 'd6c6'
   },
   {
     n: 89,
     fen: '1B4k1/4pp2/p5pp/1r5P/2n3q1/2P2Q2/P1P3P1/2KR3R b - - 0 1',
     game: 'Polish correspondence game',
-    sol: '27...Qg5+! 28.Bf4 Rb1+! and mate in two by ...Qb2 — a fine queen manoeuvre with a tempo win.',
+    sol: '27...Qg5+! 28.Bf4 Rb1+! After 29.Kxb1 Qb5+ the queen mates on b2.',
     key: 'g4g5'
   },
   {
     n: 90,
     fen: 'r1b1k2r/ppp3pp/1qp5/2b1Pp2/3Qn3/5N2/PPPBNPPP/3RK2R w - - 0 1',
     game: 'Vukovic–Deutsch, Zagreb 1920',
-    sol: '1.Qd8+! Kxd8 2.Bg5+ Ke8 3.Rd8+ Kf7 4.e6+! Kxe6 5.Nf4+ Kf7 6.Ne5 mate — a double check followed by an elegant evacuation.',
+    sol: '1.Qd8+! Kxd8 2.Bg5+ Ke8 3.Rd8+ Kf7 4.e6+! Kxe6 5.Nf4+ Kf7 6.Ne5 mate. A double check, and a neat clearance of the square e5 by the pawn.',
     key: 'd4d8'
   },
   {
     n: 91,
     fen: '3rr1k1/1p3ppp/p7/R3N1q1/1Q1PR3/8/1P3PPP/6K1 b - - 0 1',
     game: 'Cherepkov–Sazanov, 1968',
-    sol: '1...Rxd4!! 2.Nf3 Rexe4 White resigns — the back rank! The queen on b4 and rook on e4 were both guarding e1, and neither could take the rook.',
+    sol: '1...Rxd4! 2.Nf3 Rexe4 and White resigned. The back rank! The queen on b4 and the rook on e4 both had to keep in touch with e1, so neither could take the rook. 2.Qc3 Rxe4 was hopeless too.',
     key: 'd8d4'
   },
   {
     n: 92,
     fen: '3r1rk1/1pq1nppp/p7/2pB3Q/P4P2/1P2P3/6PP/2RR2K1 w - - 0 1',
     game: 'Uhlmann–Hennings, 1968',
-    sol: '24.Rxc5! Qxc5 25.Bxf7+! Kh8 26.Qxc5 Rxd1+ 27.Kf2 Rxf7 — the bishop sacrifice after the rook exchange exploits the pinned knight on e7.',
+    sol: '24.Rxc5! Qxc5 25.Bxf7+ Kh8 26.Qxc5 Rxd1+ 27.Kf2 Rxf7 looks expensive, but 28.Qh5! attacks both rooks, and they cannot cover each other. Uhlmann missed the combination.',
     key: 'c1c5'
   },
   {
     n: 93,
     fen: '2R4Q/pp1bkp2/4p1r1/qN1p4/Pb6/4B3/1P3PPP/6K1 w - - 0 1',
     game: 'Tal–NN, simultaneous',
-    sol: '1.Bb6! Qxb6 2.Qh4+ f6 3.Qxb4+ and mate on f8 — the bishop deflects the queen from defending b4, enabling the decisive queen check.',
+    sol: '1.Bb6! Qxb6 2.Qh4+ f6 3.Qxb4+ and mate on f8. The black queen had to guard d8, so it was deflected from the defence of b4.',
     key: 'e3b6'
   },
   {
     n: 94,
     fen: '3rr1k1/1b5p/p7/1p3N2/6Pb/P1Q1p3/1PP4P/R5K1 b - - 0 1',
     game: 'Roth–Baumgarten, Switzerland 1959',
-    sol: '38...Rd1+! 39.Rxd1 Bf2+ 40.Kf1 e2+ 41.Kxf2 exd1=N — an underpromotion to a knight delivers the decisive fork.',
+    sol: '38...Rd1+! 39.Rxd1 Bf2+ 40.Kf1 e2+ 41.Kxf2 exd1=N+ wins: the pawn promotes to a knight and forks king and queen. The white rook was decoyed to d1, because a piece does not control the square it stands on.',
     key: 'd8d1'
   },
   {
     n: 95,
     fen: '1r4r1/p2kb2p/bq2p3/3p1p2/5P2/2BB3Q/PP4PP/3RKR2 b - - 0 1',
     game: 'Reggio–Mieses, Monte Carlo 1902',
-    sol: '1...Rg3!! 2.Qxg3 Bh4! and won — the rook sacrifice deflects the queen, allowing the bishop to pin the queen with tempo.',
+    sol: '1...Rg3! 2.Qxg3 Bh4 and Black won. The white queen has to be deflected from e3. The immediate 1...Bh4+ does no good because of 2.Ke2.',
     key: 'g8g3'
   },
   {
     n: 96,
     fen: '1r4k1/5ppp/8/3Rp3/p1B1n2P/2P3P1/4QP1K/1q6 w - - 0 1',
     game: 'Larsen–Szabo, Beverwijk 1967',
-    sol: '32.Bd3! Nxc3 33.Qxe5! Qb2 34.Rb5! Qxf2+ 35.Kh3 Rf8 36.Qxc3 — a series of double attacks, line blockades, and back rank threats decide.',
+    sol: '32.Bd3! Nxc3 33.Qxe5! Qb2 34.Rb5! Qxf2+ 35.Kh3 Rf8 36.Qxc3 with a decisive advantage. Another line is 33...Qb4 34.Rb5! Rxb5 35.Qe8+ Qf8 36.Bxh7+. (The book misprints Black\'s second move as Qh2.)',
     key: 'c4d3'
   },
   {
     n: 97,
     fen: '6r1/4kp2/p1bRpp2/1pr1P3/5b1p/PBP1N3/1P4PP/1K1R4 w - - 0 1',
     game: 'Gligoric–Nievergelt, Zurich 1959',
-    sol: '28.Nf5+! exf5 29.exf6+ Black resigns — the knight sacrifice opens the f-file for a back rank attack via Rxc6.',
+    sol: '28.Nf5+! exf5 29.exf6+ and Black resigned: 29...Kf8 30.Rxc6 wins because of the back rank. The knight sacrifice opened the line from d6 to f6. 28...Kf8 is also answered by Rxc6.',
     key: 'e3f5'
   },
   {
     n: 98,
     fen: 'k1b4r/q4p2/p1R5/b2P4/r3p2p/PR2Q3/1PP3PP/1K3B2 w - - 0 1',
     game: 'Tal–Nievergelt, Zurich 1959',
-    sol: '34.Qh6! — a double threat against h8 and a6. The queen cannot be taken because of 35.Rxc8+, a back rank motif.',
+    sol: '34.Qh6! is a double threat, against h8 and a6. The queen cannot be taken: 34...Rxh6 35.Rxc8+ and the back rank decides. The game ended 34...Rd8 35.Bxa6 Bd2 36.Qf6 Qd7 37.Bxc8 and Black resigned.',
     key: 'e3h6'
   },
   {
     n: 99,
     fen: '2br1rk1/2qnQ2p/p4pp1/4p3/P1p1P1N1/2Pn1N1P/2B2PP1/1R1R1K2 w - - 0 1',
     game: 'Keres–Gligoric, Zurich 1959',
-    sol: '33.Rxd3! cxd3 34.Bb3+ Kh8 35.Nxf6! Rxf6 36.Ng5 — first a diagonal is opened, then the defender of g5 is removed.',
+    sol: '33.Rxd3! cxd3 34.Bb3+ Kh8 35.Nxf6! Rxf6 36.Ng5. First a diagonal is opened, then the defence of g5 is removed. The pin of the knight on d7 matters, because the black queen behind it is undefended. Black resigned after 36...Rxf2+ 37.Kg1 Rf1+ 38.Kh2.',
     key: 'd1d3'
   },
   {
     n: 100,
     fen: 'r4rk1/pp2ppbp/6p1/8/Qnq1P3/2N1BPPb/PP4NP/R4RK1 b - - 0 1',
     game: 'Hamann–Brinck-Claussen, Hastings 1962–63',
-    sol: '16...Bxg2! 17.Kxg2 Bxc3! 18.bxc3 Nd5! White resigned — the bishop pair is sacrificed to expose the unreliable pin on the knight.',
+    sol: '16...Bxg2! 17.Kxg2 Bxc3! 18.bxc3 Nd5! and White resigned. First the defender of the bishop on e3 is removed, then the defender of the queen on a4. The pin of the knight on b4 was an illusion.',
     key: 'h3g2'
   }
 ];
@@ -1437,5 +1446,8 @@ if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalon
 }
 </script>
 
+<script>
+if('serviceWorker' in navigator && location.protocol==='https:' || location.hostname==='localhost') navigator.serviceWorker.register('./sw.js');
+</script>
 </body>
 </html>
